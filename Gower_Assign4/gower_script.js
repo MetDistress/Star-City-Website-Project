@@ -22,25 +22,45 @@ function officials() {
 
 function submitEvents() {
 	var n = document.forms["appinfo"]["nBox"].value;
-		if (n == "") {
+		if (n.trim() == "") {
 			alert("Please fill out your name.");
 			return false;
 		}
 	var m = document.forms["appinfo"]["emailBox"].value;
-		if (m == "") {
+		if (m.trim() == "") {
 			alert("Please fill out your Email Address.");
 			return false;
 		}
 	var p = document.forms["appinfo"]["phoneBox"].value;
-		if (p == "") {
+		if (p.trim() == "") {
 			alert("Please fill out your Phone Number.");
 			return false;
 		}
 	var w = document.forms["appinfo"]["siteBox"].value;
-		if (w == "") {
+		if (w.trim() == "") {
 			alert("Please fill out your Website.");
 			return false;
 		}
+	var en = document.forms["appinfo"]["enBox"].value;
+		if (en.trim() == "") {
+			alert("Please fill out the Event Name.");
+			return false;
+		}
+	var loc = document.forms["appinfo"]["locList"].value;
+		if (loc == "blank") {
+			alert("Please select the Location.");
+			return false;
+		}
+	var dt = document.forms["appinfo"]["dateBox"].value;
+		if (dt == "") {
+			alert("Please select an Event Date.");
+			return false;
+		}	
+	var today = new Date();
+		today.setHours(0, 0, 0, 0);
+		
+		
+	return true;
 }
 
 // point of interest function 
