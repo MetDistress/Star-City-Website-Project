@@ -18,7 +18,7 @@ function officials() {
 		<li>Mayor Oliver Queen</li>
 		<li>Deputy Mayor Quentin Lance</li>
 		<li>Police Captain Dinah Drake</li>
-		<li>District Atourney Laurel Lance</li>
+		<li>District Attorney Laurel Lance</li>
 	</ul>
 	`;
 	//Insert the list into the webpage
@@ -67,7 +67,7 @@ function submitEvents() {
 			alert("Please fill out the Event Name.");
 			return false;
 		}
-	//Check whther location is selected
+	//Check whether location is selected
 	var loc = document.forms["appinfo"]["locList"].value;
 		if (loc == "blank") {
 			alert("Please select the Location.");
@@ -103,7 +103,7 @@ function submitEvents() {
 	//Check whether admission cost is selected
 	var admission = document.querySelector('input[name="cost"]:checked');
 		if (admission == null) {
-			alert("Please select an admission cost.")
+			alert("Please select an admission cost.");
 			return false;
 		}
 	//Check event description is within character limits
@@ -128,15 +128,6 @@ function submitEvents() {
 function poi(location) {
 	alert("You clicked on " + location);
 }
-
-//business function
-
-function business() {
-	var name = ["Big Belly Burger", "Tech Village", "JH Moving and Storage", "Star Labs", "Lance's Grill", "Verdant", "Lockwood Steel"];
-	var loc = ["311 Berlanti St", "1492 West-Allen Ave", "1620 7th St", "1006 Garrick Lane", "915 Kripke Ln", "514 12th St", "730 Weisinger Rd"];
-	var years = ["Est. 1995", "Est. 1988", "Est. 2012", "Est. 2009", "Est. 2016", "Est. 2012", "Est. 1934"];
-	var type = ["Fast Food Restaurant", "Retail and Electronics", "Storage Rental", "Research and Development", "Bar and Grill", "Night Club", "Manufacturing"];
-}
 	
 document.addEventListener("DOMContentLoaded", function() {
 	var description = document.getElementById("descBox");
@@ -154,8 +145,8 @@ document.addEventListener("DOMContentLoaded", function() {
 });	
 
 function updateCharCounter() {
-	var description = document.getElementById("descBox");
-	var charCount = description.value.length;
-	var counter = document.getElementById("charCounter");
-	counter.textContent = charCount + " / 500 Characters";
-}	
+  var description = document.getElementById("descBox");
+  var counter = document.getElementById("charCounter");
+  if (!description || !counter) return;
+  counter.textContent = description.value.length + " / 500 Characters";
+}
