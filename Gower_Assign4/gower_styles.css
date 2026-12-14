@@ -22,10 +22,25 @@
 	Filename: gower_styles.css
 */
 
+/* Root Variables */
+
+:root {
+	--bg-page: hsl(147, 31%, 81%);
+	--bg-body: hsl(210, 20%, 80%);
+	--bg-accent: hsl(131, 18%, 60%);
+	--bg-panel: #CACACA;
+	--bg-table: #506F51;
+	--text: #000000;
+	--text-muted: hsl(0, 0%, 50%);
+	--border: #000000;
+	--highlight: gold;
+	--caption: #0b2a8a;
+}
+
 /* HTML Styles */
 
 html {
-	background-color: hsl(147, 31%, 81%);
+	background-color: var(--bg-page);
 }
 
 /* Body Styles */
@@ -37,8 +52,8 @@ body {
 	font-family: Kufam;
 	border-radius: 30px 30px 30px 30px;
 	padding: 5px;
-	background-color: hsl(131, 18%, 76%);
-	color: #000000;
+	background-color: var(--bg-body);
+	color: var(--text);
 }
 
 /* Header Styles */
@@ -58,12 +73,17 @@ header {
 
 /* Navigation Syles */
 
-nav li{
-	border-bottom: 8px double #000000;
+nav ul {
+	display: flex;
+	padding: 0;
+	margin: 0;
+}
+	
+nav li {
+	flex: 1;
 	list-style-type: none;
-	width: 15.5%;
-	float: left;
-	border-right: 4px solid #000000;
+	border-bottom: 8px double var(--border);
+	border-right: 4px solid var(--border);
 	padding-bottom: 5px;
 	text-align: center;
 }
@@ -73,20 +93,20 @@ nav li:last-of-type {
 }
 
 nav a {
-	color: #000000;
-	background-color: hsl(131, 18%, 60%);
+	color: var(--text);
+	background-color: var(--bg-accent);
 	text-decoration: none;
 	list-style-type: none;
 }
 
 a:visited {
-	color: #000000;
+	color: var(--text);
 	list-style-type: none;
 }
 
 nav a:hover {
-	color: hsl(0, 0%, 50%);
-	background-color: hsl(131, 18%, 60%);
+	color: var(--text-muted);
+	background-color: var(--bg-accent);
 	text-decoration: none;
 	list-style-type: none;
 }
@@ -98,14 +118,21 @@ li {
 /*Images Styles*/
 
 main img{
-	border: 4px double gold;
+	border: 4px double var(--highlight);
 	padding: 5px;
 	margin: 10px;
-	float: left;
 }
 
-.a, .b, .c, .d, .e img {
-	clear:both;
+.poi {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	margin-bottom: 2rem;
+}
+
+.poi img {
+	max-width: 100%;
+	height: auto;
 }
 
 /*Table Styles*/
@@ -114,16 +141,16 @@ table {
 	margin: auto;
 	text-align: center;
 	width: 80%;
-	border: 5px solid #000000;
+	border: 5px solid var(--border);
 	border-collapse: collapse;
-	background-color: #506F51;
+	background-color: var(--bg-table);
 	caption-side: bottom;
 
 }
 
 caption {
 	text-align: left;
-	color: blue;
+	color: var(--caption);
 	padding: 5px;
 }
 
@@ -131,25 +158,18 @@ caption {
 th, td {
 	text-align: center;
 	padding: 5px;
-	border: 5px solid #000000;
-	border-collapse: collapse;
-	background-color: #CACACA;
-}
-
-th {
-	border: 5px solid #000000;
-	border-collapse: collapse;
-	background-color: #CACACA;
+	border: 5px solid var(--border);
+	background-color: var(--bg-panel);
 }
 
 /* Form Styles */
 
 fieldset {
-	background-color: #CACACA;
+	background-color: var(--bg-panel);
 	margin: 5px;
 	padding-right: 50px;
 	padding-left: 50px;
-	border: 5px solid #000000;
+	border: 5px solid var(--border);
 	text-align: left;
 }
 
@@ -170,14 +190,14 @@ input, textarea, select {
 	display: block;
 }
 
-#submit {
+#submitBtn {
 	text-align: center;
 	display: block;
 	margin: auto;
 }
 
 legend {
-	border: 3px solid #000000;
+	border: 3px solid var(--border);
 	background-color: white;
 	margin: auto;
 	padding: 5px;
@@ -189,4 +209,12 @@ footer {
 	font-family: Kufam;
 	text-align: center;
 	margin: 25px;
+}
+
+/* Media Styles */
+
+@media (max-width: 700px) {
+	.poi {
+		flex-direction: column;
+	}
 }
